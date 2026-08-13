@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HemoMatch AI - AI-assisted blood donor matching prototype">
+  <title>HemoMatch AI — Find the Right Blood Donor Faster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="HemoMatch AI home">
+        <span class="brand-icon" aria-hidden="true">♥</span>
+        <span>HemoMatch <strong>AI</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#find-blood">Find Blood</a>
+        <a href="#become-donor">Become a Donor</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO / REQUEST -->
+    <section class="hero" id="find-blood">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="status-dot critical"></span>
+            AI-assisted donor matching
+          </span>
+
+          <h1>Find the right blood donor, <span>faster.</span></h1>
+
+          <p class="hero-description">
+            HemoMatch AI prioritizes compatible, available donors so
+            families and coordinators can identify who to contact first.
+          </p>
+
+          <div class="trust-note">
+            <span aria-hidden="true">✓</span>
+            Fast &nbsp;·&nbsp; Simple &nbsp;·&nbsp; Privacy-friendly demo
+          </div>
+        </div>
+
+        <div class="request-card card">
+          <div class="card-heading">
+            <div>
+              <span class="section-kicker">Emergency request</span>
+              <h2>Need blood?</h2>
+            </div>
+            <span class="emergency-badge">Urgent</span>
+          </div>
+
+          <form id="blood-request-form" novalidate>
+
+            <div class="form-group">
+              <label for="blood-group">Blood group</label>
+              <select id="blood-group" required>
+                <option value="">Select blood group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A−</option>
+                <option value="B+">B+</option>
+                <option value="B-">B−</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB−</option>
+                <option value="O+">O+</option>
+                <option value="O-">O−</option>
+              </select>
+              <span class="field-error" id="blood-group-error"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="urgency">Urgency</label>
+                <select id="urgency" required>
+                  <option value="">Select urgency</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="normal">Normal</option>
+                </select>
+                <span class="field-error" id="urgency-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="units">Units needed</label>
+                <select id="units" required>
+                  <option value="">Units</option>
+                  <option value="1">1 unit</option>
+                  <option value="2">2 units</option>
+                  <option value="3">3 units</option>
+                  <option value="4">4 units</option>
+                </select>
+                <span class="field-error" id="units-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Hospital / location</label>
+              <select id="location" required>
+                <option value="">Select location</option>
+                <option value="Butwal">Butwal</option>
+                <option value="Bhairahawa">Bhairahawa</option>
+                <option value="Tilottama">Tilottama</option>
+              </select>
+              <span class="field-error" id="location-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="find-matches-btn">
+              <span>Find Best Matches</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="form-disclaimer">
+              Demo matching only. Blood compatibility and donor eligibility
+              must always be verified by qualified medical professionals.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MATCHING LOADING -->
+    <section class="matching-section hidden" id="matching-state" aria-live="polite">
+      <div class="container">
+        <div class="loading-card card">
+          <div class="loader-ring" aria-hidden="true"></div>
+          <h2>Finding the best matches</h2>
+          <p id="loading-message">Checking donor compatibility...</p>
+
+          <div class="loading-steps">
+            <span class="loading-step active" id="step-compatibility">✓ Compatibility</span>
+            <span class="loading-step" id="step-availability">○ Availability</span>
+            <span class="loading-step" id="step-proximity">○ Proximity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section hidden" id="results-section" aria-labelledby="results-title">
+      <div class="container">
+
+        <div class="results-header">
+          <div>
+            <span class="section-kicker">AI-assisted results</span>
+            <h2 id="results-title">AI-matched donors</h2>
+            <p id="results-summary"></p>
+          </div>
+
+          <button class="btn btn-secondary" id="new-search-btn">
+            New Search
+          </button>
+        </div>
+
+        <div class="results-layout">
+
+          <div class="donor-results" id="donor-results">
+            <!-- Donor cards inserted by JavaScript -->
+          </div>
+
+          <aside class="request-summary card" aria-label="Current blood request">
+            <div class="summary-heading">
+              <span class="section-kicker">Your request</span>
+              <span class="request-status">Active</span>
+            </div>
+
+            <div class="summary-blood" id="summary-blood">O+</div>
+
+            <div class="summary-details">
+              <div>
+                <span>Urgency</span>
+                <strong id="summary-urgency">Critical</strong>
+              </div>
+              <div>
+                <span>Location</span>
+                <strong id="summary-location">Butwal</strong>
+              </div>
+              <div>
+                <span>Units</span>
+                <strong id="summary-units">2</strong>
+              </div>
+            </div>
+
+            <div class="summary-note">
+              <span aria-hidden="true">ⓘ</span>
+              Results are ranked using demo matching logic.
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NO RESULTS -->
+    <section class="empty-section hidden" id="empty-state" aria-live="polite">
+      <div class="container">
+        <div class="empty-card card">
+          <div class="empty-icon" aria-hidden="true">○</div>
+          <h2>No strong matches found</h2>
+          <p>
+            We couldn't find a suitable available donor in the current
+            demo network.
+          </p>
+          <button class="btn btn-primary" id="empty-search-btn">
+            Try Another Search
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BECOME A DONOR -->
+    <section class="donor-section" id="become-donor">
+      <div class="container donor-grid">
+
+        <div class="donor-copy">
+          <span class="eyebrow">Join the network</span>
+          <h2>Ready to help someone?</h2>
+          <p>
+            Add yourself to the local demo donor network and let people
+            know when you're available to help.
+          </p>
+
+          <div class="donor-benefits">
+            <div class="benefit">
+              <span>01</span>
+              <div>
+                <strong>Tell us your blood group</strong>
+                <p>Simple donor information.</p>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <span>02</span>
+              <div>
+                <strong>Set your availability</strong>
+                <p>Let coordinators know you can help.</p>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <span>03</span>
+              <div>
+                <strong>Appear in future matches</strong>
+                <p>Become part of the demo donor pool.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="donor-form-card card">
+          <div class="card-heading">
+            <div>
+              <span class="section-kicker">Potential donor</span>
+              <h2>Become a donor</h2>
+            </div>
+          </div>
+
+          <form id="donor-form" novalidate>
+
+            <div class="form-group">
+              <label for="donor-name">Your name</label>
+              <input
+                type="text"
+                id="donor-name"
+                placeholder="e.g. Ram K."
+                autocomplete="name"
+                required
+                maxlength="40"
+              >
+              <span class="field-error" id="donor-name-error"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="donor-blood-group">Blood group</label>
+                <select id="donor-blood-group" required>
+                  <option value="">Select</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A−</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B−</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB−</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O−</option>
+                </select>
+                <span class="field-error" id="donor-blood-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="donor-location">Location</label>
+                <select id="donor-location" required>
+                  <option value="">Select</option>
+                  <option value="Butwal">Butwal</option>
+                  <option value="Bhairahawa">Bhairahawa</option>
+                  <option value="Tilottama">Tilottama</option>
+                </select>
+                <span class="field-error" id="donor-location-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="donor-availability">Availability</label>
+              <select id="donor-availability" required>
+                <option value="">Select availability</option>
+                <option value="available">Available now</option>
+                <option value="maybe">Maybe available</option>
+              </select>
+              <span class="field-error" id="donor-availability-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Join Donor Network
+            </button>
+
+            <div class="form-success hidden" id="donor-success" role="status">
+              <span aria-hidden="true">✓</span>
+              <div>
+                <strong>You're in the demo network.</strong>
+                <p>Your donor profile can now appear in future matches.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-intro">
+          <span class="section-kicker">Simple by design</span>
+          <h2>How HemoMatch works</h2>
+          <p>Three steps from an urgent request to a potential donor.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Create a request</h3>
+            <p>
+              Enter the blood group, urgency, location, and units needed.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Find matches</h3>
+            <p>
+              HemoMatch ranks potential donors using compatibility,
+              availability, and proximity.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Contact a donor</h3>
+            <p>
+              Review the strongest matches and choose who to contact first.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MATCH EXPLANATION MODAL -->
+  <div class="modal-backdrop hidden" id="match-modal" role="presentation">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">
+        ×
+      </button>
+
+      <span class="section-kicker">AI match explanation</span>
+      <h2 id="modal-title">Why this donor is recommended</h2>
+
+      <div class="modal-score">
+        <strong id="modal-score">94%</strong>
+        <span>Match score</span>
+      </div>
+
+      <div class="reason-list" id="reason-list">
+        <!-- Reasons inserted by JavaScript -->
+      </div>
+
+      <div class="ai-disclosure">
+        <span aria-hidden="true">ⓘ</span>
+        <p>
+          This is an AI-assisted prototype using demo data. Real blood
+          compatibility and donor eligibility must be verified medically.
+        </p>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="modal-request-btn">
+        Request Donor
+      </button>
+    </div>
+  </div>
+
+  <!-- REQUEST SUCCESS MODAL -->
+  <div class="modal-backdrop hidden" id="success-modal" role="presentation">
+    <div
+      class="modal success-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-title"
+    >
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <span class="section-kicker">Demo interaction</span>
+      <h2 id="success-title">Request created</h2>
+      <p id="success-message">
+        Your demo request has been created successfully.
+      </p>
+
+      <button class="btn btn-primary btn-full" id="success-close-btn">
+        View Other Matches
+      </button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>HemoMatch AI</strong>
+        <p>AI-assisted blood donor matching prototype.</p>
+      </div>
+
+      <p class="footer-disclaimer">
+        Demo product — not a medical decision system.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
