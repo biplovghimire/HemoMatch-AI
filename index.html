@@ -20,6 +20,18 @@
         <a href="#find-blood">Find Blood</a>
         <a href="#become-donor">Become a Donor</a>
         <a href="#how-it-works">How It Works</a>
+
+        <div class="header-actions">
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    type="button"
+    aria-label="Toggle dark mode"
+    title="Toggle dark mode"
+  >
+    <span id="theme-icon">🌙</span>
+  </button>
+</div>
       </nav>
     </div>
   </header>
@@ -432,6 +444,93 @@
       </button>
     </div>
   </div>
+
+  <!-- AI ASSISTANT -->
+<div class="ai-assistant">
+
+  <button
+    class="ai-toggle"
+    id="ai-toggle"
+    type="button"
+    aria-label="Open HemoMatch AI Assistant"
+  >
+    <span class="ai-bot-icon">🤖</span>
+    <span class="ai-online-dot"></span>
+  </button>
+
+  <div class="ai-chat hidden" id="ai-chat">
+
+    <div class="ai-header">
+      <div class="ai-header-info">
+        <div class="ai-avatar">🤖</div>
+        <div>
+          <strong>HemoMatch Assistant</strong>
+          <span>● Online · Demo AI</span>
+        </div>
+      </div>
+
+      <button
+        class="ai-close"
+        id="ai-close"
+        type="button"
+        aria-label="Close assistant"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="ai-messages" id="ai-messages">
+
+      <div class="ai-message bot-message">
+        <div class="message-avatar">🤖</div>
+        <div class="message-content">
+          <p>
+            Hi! I'm the HemoMatch AI Assistant. 👋
+          </p>
+          <p>
+            Ask me about this website or basic blood compatibility.
+          </p>
+        </div>
+      </div>
+
+      <div class="ai-suggestions">
+        <button type="button" data-question="Can O- donate to A+?">
+          🩸 Can O- donate to A+?
+        </button>
+
+        <button type="button" data-question="Who can donate to O+?">
+          🩸 Who can donate to O+?
+        </button>
+
+        <button type="button" data-question="How does HemoMatch work?">
+          🤖 How does this work?
+        </button>
+      </div>
+
+    </div>
+
+    <form class="ai-input-area" id="ai-form">
+
+      <input
+        type="text"
+        id="ai-input"
+        placeholder="Ask about blood or HemoMatch..."
+        autocomplete="off"
+        maxlength="300"
+      >
+
+      <button type="submit" aria-label="Send message">
+        ➤
+      </button>
+
+    </form>
+
+    <div class="ai-disclaimer">
+      ⚠️ Demo assistant. Always confirm blood compatibility with medical professionals.
+    </div>
+
+  </div>
+</div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
